@@ -21,8 +21,8 @@ dependencyResolutionManagement {
         maven {
             url = uri("https://maven.pkg.github.com/cptskippy/UVCCamera")
             credentials {
-                username = findProperty("gpr.user") as String? ?: System.getenv("GITHUB_ACTOR") ?: ""
-                password = findProperty("gpr.key") as String? ?: System.getenv("GITHUB_TOKEN") ?: ""
+                username = (settings.extra["gpr.user"] as? String) ?: System.getenv("GITHUB_ACTOR") ?: ""
+                password = (settings.extra["gpr.key"] as? String) ?: System.getenv("GITHUB_TOKEN") ?: ""
             }
         }
     }
