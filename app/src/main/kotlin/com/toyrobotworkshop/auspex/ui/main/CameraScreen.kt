@@ -213,6 +213,9 @@ fun CameraScreen(
             if (isCameraReady) {
                 PreviewView(
                     modifier = Modifier.fillMaxSize(),
+                    cameraResolutionWidth = uiState.resolution?.width,
+                    cameraResolutionHeight = uiState.resolution?.height,
+                    deviceRotationDegrees = deviceRotationDegrees,
                     onSurfaceReady = { surface ->
                         viewModel.setPreviewSurface(surface)
                     },
