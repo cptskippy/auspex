@@ -1,5 +1,5 @@
 [versions]
-agp = "9.3.0"
+agp = "9.5.2"
 kotlin = "2.3.10"
 coreKtx = "1.18.0"
 composeBom = "2026.06.01"

@@ -17,12 +17,11 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
-        // GitHub Packages for UVCCamera fork (cptskippy/UVCCamera)
         maven {
             url = uri("https://maven.pkg.github.com/cptskippy/UVCCamera")
             credentials {
-                username = settings.extra["gpr.user"] as String? ?: System.getenv("GITHUB_ACTOR") ?: ""
-                password = settings.extra["gpr.key"] as String? ?: System.getenv("GITHUB_TOKEN") ?: ""
+                username = providers.gradleProperty("gpr.user").orNull ?: System.getenv("GITHUB_ACTOR") ?: System.getenv("GITHUB_USERNAME") ?: ""
+                password = providers.gradleProperty("gpr.key").orNull ?: System.getenv("GITHUB_TOKEN") ?: System.getenv("GITHUB_PAT") ?: ""
             }
         }
     }
@@ -30,3 +29,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "Auspex"
 include(":app")
+

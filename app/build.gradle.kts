@@ -128,6 +128,6 @@ dependencies {
     ksp(libs.hilt.compiler)
     implementation(libs.hilt.navigation.compose)
 
-    // UVCCamera library (alexey-pelykh fork)
+    // UVCCamera library (cptskippy fork via GitHub Packages)
     implementation(libs.uvccamera.lib)
 }
